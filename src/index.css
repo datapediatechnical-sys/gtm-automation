@@ -1,0 +1,346 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap');
+
+:root {
+  --text-main: #f8f9fa;
+  --text-muted: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-glow: rgba(79, 70, 229, 0.4);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body,
+html {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+  line-height: 1.6;
+  width: 100vw;
+  /* Set base background to black */
+  background-color: #000;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Outfit', sans-serif;
+  line-height: 1.2;
+}
+
+.app-container {
+  width: 100vw;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 5%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-logo-img {
+  height: 65px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Hero Section */
+.hero {
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 5% 1rem 5%;
+  position: relative;
+  /* Add the background image here */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.9)), url('/src/assets/floating-cubes.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 40px 80px 20px rgba(0, 0, 0, 1);
+  z-index: 5;
+}
+
+.hero-content {
+  max-width: 800px;
+  position: relative;
+  z-index: 10;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.highlight {
+  /* You can easily change this to a brand color like Gold or leave it silver */
+  background: linear-gradient(135deg, #F9D057, #E9B231);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1rem;
+  line-height: 1.8;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lower Contact Section (under hero) */
+.contact-lower-section {
+  width: 100vw;
+  background-color: #000;
+  padding: 0 10% 1rem 10%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.contact-lower-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Shared contact list items for both card sections */
+.contact-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+  color: #ffffff !important;
+}
+
+.contact-list-item * {
+  color: #ffffff !important;
+}
+
+.contact-list-item svg {
+  stroke: #ffffff !important;
+}
+
+.contact-text,
+.contact-text * {
+  color: #ffffff !important;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.contact-list-item:hover {
+  transform: translateX(10px);
+}
+
+.icon-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  color: white;
+  box-shadow: 0 4px 10px rgba(244, 238, 238, 0.3);
+  flex-shrink: 0;
+}
+
+.bg-red {
+  background-color: #ba2f26 !important;
+}
+
+/* New Contact Card Section */
+.contact-new-section {
+  width: 100vw;
+  background-color: #000;
+  padding: 1rem 5% 6rem 5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-new-container {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-row {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.row-3-cols {
+  justify-content: space-between;
+}
+
+.btn-new {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 4px;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-new:hover,
+.social-icon-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.btn-green {
+  background-color: #38b000;
+}
+
+.btn-red {
+  background-color: #ba2f26;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.input-with-button {
+  flex: 1.5;
+  /* Takes slightly more space intentionally */
+  display: flex;
+}
+
+.phone-new-input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 4px 0 0 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #333;
+  outline: none;
+}
+
+.input-with-button .btn-green {
+  border-radius: 0 4px 4px 0;
+  flex: none;
+}
+
+.row-social {
+  justify-content: center;
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+.social-icon-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: #ba2f26;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+  }
+
+  .contact-row {
+    flex-direction: column;
+  }
+
+  .input-with-button {
+    flex-direction: row;
+  }
+
+  .row-social {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .input-with-button {
+    flex-direction: column;
+  }
+
+  .phone-new-input {
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+  }
+
+  .input-with-button .btn-green {
+    border-radius: 4px;
+  }
+
+  .row-social {
+    flex-wrap: wrap;
+  }
+}
